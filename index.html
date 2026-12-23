@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071016" />
+    <meta name="description" content="HTL Drive – österreichische Fahrschule im 3D-Fahrsimulator." />
+    <title>HTL Drive – Fahrschule</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="c" aria-label="3D-Fahrsimulator"></canvas>
+
+    <div id="hud" aria-live="polite">
+      <div class="pn" id="top">
+        <div id="obj"></div>
+        <div id="msg"></div>
+      </div>
+      <canvas id="mm" class="pn" width="256" height="256" aria-label="Minikarte"></canvas>
+      <div class="pn" id="keys">
+        W/S Gas und Bremse · A/D Lenken<br />
+        Leertaste Handbremse · Enter Motor<br />
+        Shift Kupplung · Q/E Gang<br />
+        Z/X Blinker · H Warnblinker · L Licht<br />
+        C Kamera · N Tag/Nacht · K Hilfe
+        <br />Klick aufs 3D-Bild für Mausblick · Ziehen mit Maus als Alternative
+      </div>
+      <div class="pn" id="sc">
+        <div id="score">100</div>
+        <div id="ml"></div>
+      </div>
+      <div class="pn" id="dash">
+        <div id="lim">50</div>
+        <div id="spd">0</div>
+        <div>km/h</div>
+        <div id="gr">N</div>
+        <div id="rpm"><i></i></div>
+        <div id="ics">
+          <span id="il">◄</span><span id="ir">►</span><span id="ih">⚠</span>
+          <span id="ihl">☀</span><span id="ihb">P</span>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="ov on" id="menu" aria-labelledby="brand-title">
+        <div class="portal">
+          <header class="site-header">
+            <a class="brand" href="#" aria-label="HTL Drive Startseite">
+              <span class="brand-mark" aria-hidden="true">H</span>
+              <span><strong>HTL <em>DRIVE</em></strong><small>FAHRSCHULE · ÖSTERREICH</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+              <a href="#levels">Lernpfad</a>
+              <a href="#levels">Theorie &amp; Praxis</a>
+              <button id="bset" class="button button-quiet" type="button">Einstellungen</button>
+            </nav>
+          </header>
+
+          <section class="welcome">
+            <div class="welcome-copy">
+              <p class="eyebrow"><span class="live-dot"></span> DEIN DIGITALER FAHRLEHRER</p>
+              <h1 id="brand-title">Willkommen bei<br /><span>HTL Drive.</span></h1>
+              <p class="welcome-text">Lerne die österreichischen Verkehrsregeln. Übe Schritt für Schritt im 3D-Simulator und werde sicherer am Steuer.</p>
+              <a class="button button-primary" href="#levels">Lernpfad ansehen <span aria-hidden="true">↘</span></a>
+            </div>
+            <div class="progress-card">
+              <div class="progress-heading"><span>DEIN FORTSCHRITT</span><span id="progress-percent">0 %</span></div>
+              <div class="progress-track" role="progressbar" aria-label="Gesamtfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+              <div class="progress-details">
+                <div><strong id="completed-levels">0 / 6</strong><span>Levels bestanden</span></div>
+                <div><strong id="next-action">Level 1</strong><span>Nächster Lernschritt</span></div>
+              </div>
+              <p id="main-status" class="status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="curriculum" id="levels" aria-labelledby="levels-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">DEIN WEG ZUM FÜHRERSCHEIN</p><h2 id="levels-title">Der Lernpfad</h2></div>
+              <p>Erst verstehen. Dann fahren.<br /><span>Bestehe die Theorie, um die Praxis freizuschalten.</span></p>
+            </div>
+            <div class="lesson-grid" id="ll"></div>
+          </section>
+
+          <section class="free-drive-card">
+            <div class="free-drive-icon" aria-hidden="true">↗</div>
+            <div><p class="eyebrow">FREIES FAHREN</p><h2>Die Straße gehört dir.</h2><p>Erkunde die Stadt ohne Aufgaben. Mit verschiedenen Kameras und Tag-/Nachtmodus.</p></div>
+            <button id="free-drive-button" class="button button-quiet" type="button" disabled>
+              <span id="free-drive-state">Gesperrt · alle 6 Levels bestehen</span><span aria-hidden="true">→</span>
+            </button>
+          </section>
+          <footer class="site-footer"><span>HTL DRIVE</span><span>Lernen mit Verantwortung. Verkehrsregeln können sich ändern – beachte stets die geltende StVO.</span></footer>
+        </div>
+      </section>
+
+      <section class="ov" id="theory-page" aria-labelledby="theory-title">
+        <div class="box theory-box">
+          <header class="overlay-header">
+            <div><p class="eyebrow" id="theory-kicker">LEVEL 1 · THEORIE</p><h2 id="theory-title">Theorie</h2></div>
+            <button class="button button-quiet" type="button" data-menu>Zur Übersicht</button>
+          </header>
+          <div id="theory-learning">
+            <div class="theory-visual" id="theory-visual" aria-hidden="true"></div>
+            <h3 id="theory-topic"></h3>
+            <p id="theory-description"></p>
+            <div class="theory-example"><strong>BEISPIEL AUS ÖSTERREICH</strong><p id="theory-example"></p></div>
+            <div class="theory-rules"><strong>WICHTIG ZU MERKEN</strong><p id="theory-rules"></p></div>
+            <div class="theory-actions"><p>Die Prüfung hat 5 Fragen. Ab 4 richtigen Antworten (80 %) ist die Praxis frei.</p><button id="start-quiz" class="button button-primary" type="button">Theorieprüfung starten <span aria-hidden="true">→</span></button></div>
+          </div>
+          <div id="theory-quiz" hidden>
+            <div class="quiz-meta"><span id="quiz-progress">Frage 1 / 5</span><span id="quiz-score">0 richtig</span></div>
+            <div class="quiz-track"><span id="quiz-fill"></span></div>
+            <h3 id="quiz-question"></h3>
+            <div class="answer-list" id="quiz-answers"></div>
+            <p class="status" id="quiz-feedback" role="status" aria-live="polite"></p>
+            <button id="quiz-next" class="button button-primary" type="button" hidden>Weiter <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ov" id="set">
+        <div class="box settings-box"><header class="overlay-header"><div><p class="eyebrow">SIMULATOR</p><h2>Einstellungen</h2></div><button id="sback" class="button button-quiet" type="button">Zurück</button></header><div id="setb"></div><p id="settings-status" class="status" role="status" aria-live="polite"></p></div>
+      </section>
+
+      <section class="ov glass" id="pz">
+        <div class="box compact-box"><p class="eyebrow">FAHRSTUNDE</p><h2>Pause</h2><div class="button-row"><button id="res" class="button button-primary" type="button">Weiterfahren</button><button class="button button-quiet" id="quit" type="button">Zur Übersicht</button></div></div>
+      </section>
+
+      <section class="ov glass" id="end">
+        <div class="box compact-box" id="endb"></div>
+      </section>
+    </main>
+
+    <script src="node_modules/three/build/three.min.js"></script>
+    <script src="node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
